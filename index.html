@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROG HUB | Official App Store & Custom Dev (@roghub.global)</title>
+  <style>
+    :root {
+      --bg: #070A10;
+      --card: #101624;
+      --border: #1E293B;
+      --cyan: #00F0FF;
+      --red: #FF1E56;
+      --green: #00E676;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
+    header {
+      background: linear-gradient(135deg, #0B1120 0%, #160B18 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .logo { font-size: 24px; font-weight: 900; letter-spacing: 1.5px; color: var(--cyan); }
+    .logo span { color: var(--red); }
+    .tagline { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .container { max-width: 720px; margin: 20px auto; padding: 0 16px; }
+    .search-box {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: #fff; font-size: 14px; margin-bottom: 18px; outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+    .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--cyan); margin-bottom: 12px; font-weight: 700; }
+    .app-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .app-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .app-top { display: flex; align-items: center; gap: 14px; }
+    .app-icon {
+      width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; flex-shrink: 0;
+    }
+    .icon-music { background: linear-gradient(135deg, #00F0FF, #0066FF); color: #000; }
+    .icon-control { background: linear-gradient(135deg, #FF1E56, #7928CA); color: #fff; }
+    .icon-root { background: linear-gradient(135deg, #00E676, #00897B); color: #000; }
+    .icon-store { background: linear-gradient(135deg, #F59E0B, #EF4444); color: #000; }
+    .app-info h3 { font-size: 17px; font-weight: 700; }
+    .app-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      font-size: 11px; padding: 4px 9px; border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+    .desc { font-size: 13px; color: #CBD5E1; line-height: 1.45; }
+    .btn-row { display: flex; gap: 10px; }
+    .btn-dl {
+      flex: 1; text-align: center; text-decoration: none; padding: 11px; border-radius: 10px;
+      font-weight: 700; font-size: 13px; background: var(--cyan); color: #000;
+    }
+    .btn-gh {
+      padding: 11px 14px; border-radius: 10px; text-decoration: none; font-weight: 600;
+      font-size: 13px; background: #1E293B; color: #fff;
+    }
+    .cta-box {
+      margin-top: 24px; background: linear-gradient(135deg, #161026, #0D192B);
+      border: 1px solid var(--red); border-radius: 16px; padding: 18px; text-align: center;
+    }
+    .cta-box h4 { color: #fff; font-size: 16px; margin-bottom: 6px; }
+    .cta-box p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .btn-insta {
+      display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+      padding: 11px 22px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ROG <span>HUB</span></div>
+    <div class="tagline">Official Android Builds & Custom App Store • @roghub.global</div>
+  </header>
+
+  <div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search ROG Music, Control Hub, Temp Hunter..." onkeyup="filterApps()" />
+
+    <div class="section-title">⚡ Featured Releases (Direct APK)</div>
+
+    <div class="app-card" data-name="rog music audio player">
+      <div class="app-top">
+        <div class="app-icon icon-music">🎵</div>
+        <div class="app-info">
+          <h3>ROG Music Pro</h3>
+          <div class="app-meta">v1.0 • Android 8.0+ • 320kbps Pure Audio</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge">Zero Ads</span>
+        <span class="badge">Screen-Off Background</span>
+        <span class="badge">Headphone Controls</span>
+      </div>
+      <div class="desc">Ultra-fast 320kbps music streaming engine with pure background playback queue, instant seek, and hardware headphone button support.</div>
+      <div class="btn-row">
+        <a class="btn-dl" href="https://github.com/vk4555/ROG-Music/releases/latest/download/app-debug.apk">⬇ Download APK</a>
+        <a class="btn-gh" href="https://github.com/vk4555/ROG-Music" target="_blank">Source</a>
+      </div>
+    </div>
+
+    <div class="app-card" data-name="control hub remote shizuku root">
+      <div class="app-top">
+        <div class="app-icon icon-control">🎛️</div>
+        <div class="app-info">
+          <h3>Control Hub</h3>
+          <div class="app-meta">v1.0 • Shizuku / Root / Non-Root</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge">Web Dashboard</span>
+        <span class="badge">Live Telemetry</span>
+        <span class="badge">Cloudflare Tunnel</span>
+      </div>
+      <div class="desc">Dual-mode Android remote device controller with dark web dashboard, live battery/temperature telemetry, and Shizuku system toggles.</div>
+      <div class="btn-row">
+        <a class="btn-dl" href="https://github.com/vk4555/Control-Hub/releases/latest/download/app-debug.apk">⬇ Download APK</a>
+        <a class="btn-gh" href="https://github.com/vk4555" target="_blank">Repo</a>
+      </div>
+    </div>
+
+    <div class="app-card" data-name="temp hunter root kernelsu">
+      <div class="app-top">
+        <div class="app-icon icon-root">🛡️</div>
+        <div class="app-info">
+          <h3>TEMP HUNTER</h3>
+          <div class="app-meta">v1.0 • KernelSU / KernelSU-Next Utility</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge">Auto libksud.so Detect</span>
+        <span class="badge">Temp-Root Hub</span>
+      </div>
+      <div class="desc">Lightweight Android root diagnostic & temporary-root utility with automatic KernelSU / KernelSU-Next environment detection.</div>
+      <div class="btn-row">
+        <a class="btn-dl" href="https://github.com/vk4555/TEMP-HUNTER/releases/latest/download/app-debug.apk">⬇ Download APK</a>
+        <a class="btn-gh" href="https://github.com/vk4555" target="_blank">Repo</a>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h4>🚀 Want Your Own Custom Android App or Website?</h4>
+      <p>DM on Instagram to get a custom Android APK, Web Store, or Gaming Tool built fast.</p>
+      <a class="btn-insta" href="https://instagram.com/roghub.global" target="_blank">📩 DM @roghub.global</a>
+    </div>
+  </div>
+
+  <script>
+    function filterApps() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.app-card').forEach(card => {
+        const text = (card.innerText + ' ' + card.dataset.name).toLowerCase();
+        card.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
